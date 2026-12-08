@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mike Dumail — websites and winning robots</title>
+  <meta name="description" content="Mike Dumail (Mikkei) builds websites and programs robots. Overall Champion, Regional Erovoutika Robolution 2024. BSIT student in Panabo City, Philippines." />
+  <meta name="theme-color" content="#0f1114" />
+
+  <script>
+    (function () {
+      var saved = localStorage.getItem('mikkei-theme');
+      document.documentElement.setAttribute('data-theme', saved || 'dark');
+    })();
+  </script>
+
+  <link rel="icon" type="image/png" href="imgs/picshur-removebg-preview.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#record">Skip to the record</a>
+
+  <!-- Boot log (first visit per session, skippable) -->
+  <div class="boot" id="boot" aria-hidden="true" hidden>
+    <pre class="boot-log" id="bootLog"></pre>
+    <p class="boot-skip">Press any key to skip</p>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Mikkei, back to top">Mikkei<span class="brand-dot">.</span></a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#record">Record</a>
+        <a href="#log">Build log</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-right">
+        <span class="nav-clock mono" id="clock" aria-label="Local time in Panabo City">--:-- PHT</span>
+        <button type="button" class="cmd-btn" id="cmdOpen" aria-haspopup="dialog" aria-controls="palette">
+          <span class="cmd-btn-label">Commands</span>
+          <kbd class="cmd-btn-key">/</kbd>
+        </button>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Switch between dark arena and light mat theme" title="Theme (T)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================== HERO: live arena ===================== -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <canvas class="arena" id="arena" aria-hidden="true"></canvas>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-where mono">Panabo City, Philippines</p>
+          <h1 class="hero-title" id="heroTitle">Mike<br />Dumail</h1>
+          <p class="hero-lede">I build websites and program robots. One of those robots won an overall championship.</p>
+          <div class="hero-actions">
+            <a class="btn btn-signal" href="#projects">See the websites</a>
+            <a class="btn btn-ghost" href="#record">Read the record</a>
+          </div>
+          <p class="hero-hint" id="arenaHint">
+            <span class="hint-dot" aria-hidden="true"></span>
+            Put your cursor on the track. The robot will steer around you. Click to drop a cone.
+          </p>
+        </div>
+      </div>
+
+      <div class="hud" role="group" aria-label="Live arena telemetry">
+        <div class="wrap hud-inner">
+          <div class="hud-cell"><span class="hud-k">Sonar</span><span class="hud-v mono" id="hudDist">—</span></div>
+          <div class="hud-cell"><span class="hud-k">Heading</span><span class="hud-v mono" id="hudHdg">—</span></div>
+          <div class="hud-cell"><span class="hud-k">Speed</span><span class="hud-v mono" id="hudSpd">—</span></div>
+          <div class="hud-cell"><span class="hud-k">Laps</span><span class="hud-v mono" id="hudLaps">0</span></div>
+          <div class="hud-cell"><span class="hud-k">Dodged you</span><span class="hud-v mono hud-coral" id="hudDodge">0</span></div>
+          <button type="button" class="hud-drive" id="driveBtn" aria-pressed="false">
+            <span class="drive-label">Take the wheel</span>
+            <kbd>D</kbd>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RECORD ===================== -->
+    <section class="record" id="record" aria-labelledby="recordTitle">
+      <div class="wrap">
+        <h2 class="section-title" id="recordTitle">The record</h2>
+
+        <article class="title-win">
+          <div class="win-rank" aria-hidden="true">1<sup>st</sup></div>
+          <div class="win-body">
+            <h3 class="win-name">Overall Champion</h3>
+            <p class="win-event">Regional Erovoutika Robolution, 2024</p>
+            <p class="win-note">Eight hours on the floor, several Arduino builds, one title. Every robot had to work on its first run, and every one did.</p>
+          </div>
+        </article>
+
+        <ol class="results">
+          <li class="result">
+            <span class="result-rank">Qualified</span>
+            <div>
+              <h3 class="result-name">International Robotics Competition, Romania</h3>
+              <p class="result-note">Selected to represent the Philippines with the RoboSpark team in 2024. We couldn't travel because of funding, but the line-follower earned the spot.</p>
+            </div>
+            <span class="result-year mono">2024</span>
+          </li>
+          <li class="result">
+            <span class="result-rank">3rd</span>
+            <div>
+              <h3 class="result-name">CodeClash programming contest</h3>
+              <p class="result-note">Mapúa MCM Cup, group category. Algorithms against the clock.</p>
+            </div>
+            <span class="result-year mono">2024</span>
+          </li>
+          <li class="result">
+            <span class="result-rank">Honors</span>
+            <div>
+              <h3 class="result-name">With Highest Honors, STEM strand</h3>
+              <p class="result-note">Senior High at Panabo City National High School. Also With High Honors in the STE program (2023).</p>
+            </div>
+            <span class="result-year mono">2025</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== BUILD LOG ===================== -->
+    <section class="log" id="log" aria-labelledby="logTitle">
+      <div class="wrap log-grid">
+        <aside class="log-rail" aria-label="Chapters">
+          <h2 class="section-title" id="logTitle">Build log</h2>
+          <p class="log-sub">From a breadboard to a podium to the web, in order.</p>
+          <ol class="rail-list">
+            <li><a href="#ch1" data-ch="ch1"><span class="mono">01</span> Breadboard</a></li>
+            <li><a href="#ch2" data-ch="ch2"><span class="mono">02</span> Team</a></li>
+            <li><a href="#ch3" data-ch="ch3"><span class="mono">03</span> Arena</a></li>
+            <li><a href="#ch4" data-ch="ch4"><span class="mono">04</span> Ship</a></li>
+          </ol>
+        </aside>
+
+        <div class="chapters" id="chapters">
+          <svg class="trace" id="trace" aria-hidden="true"><path class="trace-base" id="traceBase" /><path class="trace-live" id="traceLive" /></svg>
+
+          <article class="chapter" id="ch1">
+            <div class="ch-text">
+              <p class="ch-when mono">2019 – 2023</p>
+              <h3 class="ch-title">Breadboard</h3>
+              <p>The STE program at Panabo City National High School put an Arduino in my hands. For the final project I was the main programmer on a car that follows a line and swerves around obstacles. It's the robot driving around the top of this page.</p>
+              <ul class="ch-facts">
+                <li>Main programmer, STE final Arduino project</li>
+                <li>HC-SR04 ultrasonic sensor swept by an SG90 servo</li>
+                <li>Finished With High Honors</li>
+              </ul>
+            </div>
+            <figure class="ch-art">
+              <svg viewBox="0 0 240 200" role="img" aria-label="Line drawing of the obstacle-avoidance car from above">
+                <rect x="70" y="50" width="100" height="120" rx="10" class="a-body"/>
+                <rect x="52" y="62" width="16" height="36" rx="3" class="a-solid"/><rect x="172" y="62" width="16" height="36" rx="3" class="a-solid"/>
+                <rect x="52" y="122" width="16" height="36" rx="3" class="a-solid"/><rect x="172" y="122" width="16" height="36" rx="3" class="a-solid"/>
+                <rect x="96" y="34" width="48" height="16" rx="3" class="a-body"/>
+                <circle cx="110" cy="42" r="5" class="a-accent"/><circle cx="130" cy="42" r="5" class="a-accent"/>
+                <path d="M120 30 L70 -10 M120 30 L170 -10" class="a-cone"/>
+                <rect x="92" y="80" width="56" height="40" rx="2" class="a-body"/>
+                <path d="M100 92h40M100 100h40M100 108h28" class="a-thin"/>
+              </svg>
+              <figcaption class="mono">fig. 1, the car, top view</figcaption>
+            </figure>
+          </article>
+
+          <article class="chapter" id="ch2">
+            <div class="ch-text">
+              <p class="ch-when mono">2023 – 2024</p>
+              <h3 class="ch-title">Team</h3>
+              <p>With RoboSpark I programmed line-following robots and tuned the sensor array until they stayed on the line at speed. That robot qualified us for the International Robotics Competition in Romania. A year later I joined ReggyRock as co-developer and programmer.</p>
+              <ul class="ch-facts">
+                <li>RoboSpark, co-developer and programmer, Sep–Dec 2023</li>
+                <li>ReggyRock, co-developer and programmer, Oct–Dec 2024</li>
+              </ul>
+            </div>
+            <figure class="ch-art">
+              <svg viewBox="0 0 240 200" role="img" aria-label="Diagram of a five-sensor line array reading a track line">
+                <path d="M0 150 C60 150 90 90 120 90 C150 90 180 150 240 150" class="a-track"/>
+                <rect x="40" y="40" width="160" height="36" rx="6" class="a-body"/>
+                <circle cx="64" cy="58" r="7" class="a-body"/><circle cx="92" cy="58" r="7" class="a-body"/><circle cx="120" cy="58" r="7" class="a-accent"/><circle cx="148" cy="58" r="7" class="a-body"/><circle cx="176" cy="58" r="7" class="a-body"/>
+                <path d="M120 66 V88" class="a-thin a-dash"/>
+                <text x="120" y="30" class="a-label" text-anchor="middle">0 0 1 0 0</text>
+              </svg>
+              <figcaption class="mono">fig. 2, five sensors, one line</figcaption>
+            </figure>
+          </article>
+
+          <article class="chapter" id="ch3">
+            <div class="ch-text">
+              <p class="ch-when mono">2024</p>
+              <h3 class="ch-title">Arena</h3>
+              <p>2024 was the year it paid off: Overall Champion at the Regional Erovoutika Robolution, 3rd place at CodeClash, and the Romania qualification. All the while I was finishing Senior High in the STEM strand, With Highest Honors.</p>
+              <ul class="ch-facts">
+                <li><a href="#record">See the full record</a></li>
+              </ul>
+            </div>
+            <figure class="ch-art ch-art-score">
+              <dl class="score">
+                <div><dt>Robolution</dt><dd class="mono">1st overall</dd></div>
+                <div><dt>IRC Romania</dt><dd class="mono">qualified</dd></div>
+                <div><dt>CodeClash</dt><dd class="mono">3rd</dd></div>
+              </dl>
+              <figcaption class="mono">fig. 3, the 2024 results</figcaption>
+            </figure>
+          </article>
+
+          <article class="chapter" id="ch4">
+            <div class="ch-text">
+              <p class="ch-when mono">2025 – now</p>
+              <h3 class="ch-title">Ship</h3>
+              <p>Now I'm studying for a BS in Information Technology at Davao del Norte State College, and most of my building happens in the browser: responsive websites, Java and MySQL systems, and this portfolio, which I write by hand without a framework.</p>
+              <ul class="ch-facts ch-bom" aria-label="Tools I use">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>Java</li><li>MySQL</li><li>Python</li><li>Arduino C++</li><li>Git</li><li>Figma</li>
+              </ul>
+            </div>
+            <figure class="ch-art">
+              <svg viewBox="0 0 240 200" role="img" aria-label="Line drawing of a browser window with a page layout">
+                <rect x="20" y="30" width="200" height="140" rx="8" class="a-body"/>
+                <path d="M20 52 H220" class="a-thin"/>
+                <circle cx="34" cy="41" r="3" class="a-accent"/><circle cx="46" cy="41" r="3" class="a-thin"/><circle cx="58" cy="41" r="3" class="a-thin"/>
+                <rect x="36" y="68" width="96" height="14" rx="2" class="a-solid"/>
+                <path d="M36 94 H150 M36 104 H140 M36 114 H120" class="a-thin"/>
+                <rect x="150" y="68" width="54" height="80" rx="4" class="a-body"/>
+                <rect x="36" y="130" width="44" height="16" rx="3" class="a-accent-fill"/>
+              </svg>
+              <figcaption class="mono">fig. 4, where I work now</figcaption>
+            </figure>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="projects" id="projects" aria-labelledby="projectsTitle">
+      <div class="wrap">
+        <div class="projects-head">
+          <div>
+            <h2 class="section-title" id="projectsTitle">Projects</h2>
+            <p class="section-sub">Websites first, then the systems and robots behind them. Each one opens as a datasheet.</p>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filter projects">
+            <button type="button" role="tab" class="filter is-on" aria-selected="true" data-filter="all">All</button>
+            <button type="button" role="tab" class="filter" aria-selected="false" data-filter="web">Web</button>
+            <button type="button" role="tab" class="filter" aria-selected="false" data-filter="java">Java</button>
+            <button type="button" role="tab" class="filter" aria-selected="false" data-filter="arduino">Arduino</button>
+          </div>
+        </div>
+        <div class="sheet-grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap contact-grid">
+        <div class="contact-main">
+          <h2 class="contact-title" id="contactTitle">Need a website built, or a robot programmed?</h2>
+          <p class="section-sub">I'm open to internships, freelance web work and team builds. Email is fastest.</p>
+          <button type="button" class="big-email" data-copy="mikeechester06@gmail.com">
+            <span class="copy-label">mikeechester06@gmail.com</span>
+            <span class="big-email-hint mono">click to copy</span>
+          </button>
+          <ul class="channels">
+            <li><span>School email</span><a href="mailto:dumail.mikechester@dnsc.edu.ph">dumail.mikechester@dnsc.edu.ph</a></li>
+            <li><span>GitHub</span><a href="https://github.com/mikkei-chester" target="_blank" rel="noopener noreferrer">github.com/mikkei-chester</a></li>
+            <li><span>Phone</span><a href="tel:+639059051606" class="mono">+63 905 905 1606</a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="pilot">
+            <img src="imgs/picshur.png" alt="Mike Dumail" width="56" height="56" loading="lazy" />
+            <p>Or write here. It lands in my inbox.</p>
+          </div>
+          <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" />
+          <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" required /></label>
+          <label class="field"><span>Your email</span><input type="email" name="email" autocomplete="email" required /></label>
+          <label class="field"><span>Message</span><textarea name="message" rows="4" required></textarea></label>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite" hidden></p>
+          <button type="submit" class="btn btn-signal" id="submitBtn"><span class="btn-label">Send message</span></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>Mikkei v4, hand-written in 2026 by Mike Dumail.</p>
+      <p class="footer-keys">
+        <span><kbd>/</kbd> commands</span>
+        <span><kbd>D</kbd> drive</span>
+        <span><kbd>T</kbd> theme</span>
+        <span><kbd>`</kbd> ???</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Command palette -->
+  <dialog class="palette" id="palette" aria-label="Command palette">
+    <div class="palette-box">
+      <label class="palette-search">
+        <span class="mono palette-prompt" aria-hidden="true">mike@panabo:~$</span>
+        <input type="text" id="paletteInput" placeholder="Type a command, or try petsim" autocomplete="off" spellcheck="false" aria-controls="paletteList" />
+      </label>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+      <p class="palette-foot mono">↑↓ to move, enter to run, esc to close</p>
+    </div>
+  </dialog>
+
+  <!-- PetSim terminal (easter egg) -->
+  <dialog class="term" id="petsim" aria-label="PetSim RPG terminal">
+    <div class="term-bar">
+      <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="mono">petsim.jar, mini edition</span>
+      <button type="button" class="term-close" id="petClose" aria-label="Close PetSim">×</button>
+    </div>
+    <pre class="term-out" id="petOut" aria-live="polite"></pre>
+    <form class="term-in" id="petForm">
+      <label class="mono" for="petInput">&gt;</label>
+      <input id="petInput" type="text" autocomplete="off" spellcheck="false" placeholder="help" />
+    </form>
+    <div class="term-quick" aria-label="Quick actions">
+      <button type="button" data-pet="feed">feed</button>
+      <button type="button" data-pet="train">train</button>
+      <button type="button" data-pet="play">play</button>
+      <button type="button" data-pet="sleep">sleep</button>
+      <button type="button" data-pet="status">status</button>
+    </div>
+  </dialog>
+
+  <!-- Project datasheet -->
+  <dialog class="sheet-modal" id="sheetModal" aria-labelledby="smTitle">
+    <button type="button" class="sm-close" id="smClose" aria-label="Close datasheet">×</button>
+    <div class="sm-media"><img id="smImg" alt="" hidden /></div>
+    <div class="sm-body">
+      <p class="sm-code mono" id="smCode"></p>
+      <h3 class="sm-title" id="smTitle"></h3>
+      <p class="sm-desc" id="smDesc"></p>
+      <h4 class="sm-sub">What it does</h4>
+      <ul class="sm-list" id="smList"></ul>
+      <h4 class="sm-sub">Built with</h4>
+      <ul class="sm-stack" id="smStack"></ul>
+      <div class="sm-actions" id="smActions"></div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
