@@ -50,10 +50,11 @@ const PROJECTS = [
     repoUrl: 'https://github.com/mikkei-chester/sari-sari-app'
   },
   {
-    id: 'civicpatrol', featured: true, tab: '03 · UI RESTYLE', badge: 'Restyled & Improved UI',
+    id: 'civicpatrol', featured: true, tab: '03 · UI RESTYLE', badge: 'UI Restyle',
     title: 'CivicPatrol', subtitle: 'Panabo City hazard reporting & repair tracker',
     category: 'web', year: '2026',
     images: [{ src: 'civicpatrol.png', cap: 'Restyled hazard reporting interface' }],
+    restyle: { before: 'civicpatrol-before.jpg', after: 'civicpatrol.png', what: 'home page' },
     summary: "Restyled and improved the user interface of Panabo City's hazard reporting and repair tracker — inspired by the city's own street signage with Panabo green, signal yellow CTAs, and frictionless no-account reporting.",
     highlights: [
       'Complete UI restyle & visual hierarchy overhaul built around Panabo green, signal yellow, and bold Archivo typography',
@@ -65,10 +66,11 @@ const PROJECTS = [
     repoUrl: 'https://github.com/mikkei-chester/CIVIC'
   },
   {
-    id: 'flow', featured: true, tab: '04 · UI RESTYLE', badge: 'Restyled & Improved UI',
+    id: 'flow', featured: true, tab: '04 · UI RESTYLE', badge: 'UI Restyle',
     title: 'Flow', subtitle: 'Peso-first personal expense & budget tracker',
     category: 'web', year: '2026',
     images: [{ src: 'flow.png', cap: 'Restyled budget dashboard' }],
+    restyle: { before: 'flow-before.jpg', after: 'flow.png', what: 'dashboard (same demo data)' },
     summary: 'Restyled and improved the interface of Flow, a Philippine peso (₱) personal expense tracker — sharpening budget status clarity (within, near, over limit), Fixed vs. Non-Fixed category bars, and tabular financial readouts.',
     highlights: [
       'Restyled dashboard hierarchy surfacing remaining planned budget, potential savings, and urgent over-limit warnings first',
@@ -298,6 +300,22 @@ Research Paper: 2025 (1st year) · Play the CLI below.</pre>
 $ money-tracker summary
 Income: +₱500 · Expenses: -₱205 · Net: ₱295
 Stored in local SQLite ledger ✓</pre>`;
+  } else if (p.restyle) {
+    const r = p.restyle;
+    media = `<figure class="pm-shot pm-compare" style="--pos:50%">
+        <div class="cmp-stage">
+          <img class="cmp-after" src="${srcOf(r.after)}" alt="${esc(p.title)} after the restyle" />
+          <img class="cmp-before" src="${srcOf(r.before)}" alt="${esc(p.title)} before the restyle (original UI)" />
+          <span class="cmp-tag cmp-tag-before" aria-hidden="true">BEFORE</span>
+          <span class="cmp-tag cmp-tag-after" aria-hidden="true">AFTER</span>
+          <span class="cmp-line" aria-hidden="true"><i></i></span>
+          <input class="cmp-range" type="range" min="0" max="100" value="50" aria-label="Compare the original and restyled ${esc(r.what)}: drag left for after, right for before" />
+        </div>
+        <figcaption>Drag the handle · original ${esc(r.what)} vs. my restyle</figcaption>
+      </figure>
+      <div class="cmp-toggle" role="group" aria-label="Jump to">
+        <button type="button" data-cmp="100">Original</button><button type="button" data-cmp="50">Split</button><button type="button" data-cmp="0">Restyled</button>
+      </div>`;
   } else if (p.images?.length) {
     const [first, ...rest] = p.images;
     media = shotHtml(first, `${p.title} — ${first.cap}`) +
@@ -356,6 +374,20 @@ function openModal(html, trigger) {
   pmContent.scrollTop = 0;
   if (!projectModal.open) projectModal.showModal();
   $('#pmClose')?.focus();
+  wireCompare(pmContent);
+}
+
+/* Before/after slider: the range input drives --pos; the "before" image is clipped to the left of it */
+function wireCompare(root) {
+  const fig = root.querySelector('.pm-compare');
+  if (!fig) return;
+  const range = fig.querySelector('.cmp-range');
+  const set = (v) => { range.value = v; fig.style.setProperty('--pos', v + '%'); };
+  range.addEventListener('input', () => set(range.value));
+  root.querySelectorAll('[data-cmp]').forEach((b) => b.addEventListener('click', () => {
+    fig.classList.add('is-gliding'); set(b.dataset.cmp);
+    setTimeout(() => fig.classList.remove('is-gliding'), 450);
+  }));
 }
 const openProject = (id, trigger) => { const p = PROJECTS.find((x) => x.id === id); if (p) openModal(projectBody(p), trigger); };
 const openHonor = (id, trigger) => { const a = ACHIEVEMENTS.find((x) => x.id === id); if (a) openModal(honorBody(a), trigger); };

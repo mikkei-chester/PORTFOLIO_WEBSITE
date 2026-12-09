@@ -31,7 +31,8 @@ ASSETS=(
 )
 IMGS=(
   "PetSim RPG-A Virtual Pet Simulation and Training System.pdf"
-  bloodlink-admin.jpg bloodlink-home.jpg civicpatrol.png daybrik.png flow.png
+  bloodlink-admin.jpg bloodlink-home.jpg civicpatrol.png civicpatrol-before.jpg
+  daybrik.png flow.png flow-before.jpg
   obstacle-circuit-clean.jpg obstacle_avoidance_car.jpg
   petsim-paper.png picshur-clean.png qbank.png sarry-scan.webp sarry-web.png
 )
