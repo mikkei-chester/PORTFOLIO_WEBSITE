@@ -41,7 +41,7 @@ IMGS=(
 find "$OUT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 
 # site files, with ../ paths rewritten to sit beside index.html
-for f in index.html style.css script.js; do
+for f in index.html style.css script.js motion.css motion.js; do
   sed -e 's#\.\./assets/#assets/#g' \
       -e 's#\.\./imgs/#imgs/#g' \
       -e 's#\.\./Mike_Chester_Dumail_Resume\.pdf#Mike_Chester_Dumail_Resume.pdf#g' \
