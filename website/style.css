@@ -233,9 +233,10 @@ strong,
   transform: rotate(-18deg);
 }
 .deco-arrow { width: 0.5em; top: -0.62em; right: 0.9em; transform: rotate(-6deg); }
-.deco-spark-blue { width: 0.36em; top: -0.42em; right: -0.5em; }
-.deco-spark-pink { width: 0.32em; left: -0.62em; top: 0.6em; }
-.deco-spark-pink-2 { width: 0.26em; left: 52%; bottom: 0.08em; }
+/* sparkles scale with the title but never shrink below a readable size on phones */
+.deco-spark-blue { width: max(38px, 0.36em); top: min(-26px, -0.42em); right: min(-28px, -0.5em); }
+.deco-spark-pink { width: max(32px, 0.32em); left: -0.62em; top: 0.6em; }
+.deco-spark-pink-2 { width: max(26px, 0.26em); left: 52%; bottom: 0.08em; }
 .deco-cursor {
   width: 0.62em; right: -0.5em; bottom: -0.56em;
   filter: drop-shadow(0 8px 10px rgba(120, 80, 10, 0.32));
@@ -820,6 +821,9 @@ a.meta-pill:hover, button.meta-pill:hover { background: rgba(255, 255, 255, 0.16
 
   .selection { font-size: clamp(2.6rem, 15.4vw, 4.4rem); padding: 0.26em 0.42em 0.2em 0.34em; }
   .deco-spark-pink { display: none; }
+  .deco-spark-pink-2 { width: 32px; left: 62%; bottom: -18px; }
+  .deco-spark-blue { width: 46px; top: auto; right: auto; left: 32%; bottom: -28px; }
+  .lanyard-spark { width: 40px; }
   .hero-side { top: -0.8em; right: 1.5em; font-size: 0.26em; transform: rotate(3deg); }
   .deco-arrow { right: auto; left: 0.4em; top: -0.66em; transform: rotate(-6deg) scaleX(-1); }
   .archive-summary { gap: 10px; }
@@ -828,9 +832,16 @@ a.meta-pill:hover, button.meta-pill:hover { background: rgba(255, 255, 255, 0.16
   .hero-lede { margin-top: 30px; font-size: 0.9rem; }
   .caps { position: relative !important; left: auto; bottom: auto; margin-top: 22px; gap: 6px 18px; font-size: 12px; }
 
-  .meta-bar { gap: 16px 8px; margin-top: 30px; }
-  .meta-role { font-size: 13px; padding: 9px 16px; width: 100%; text-align: center; }
-  .meta-pill { font-size: 12.5px; padding: 9px 14px 7px; min-height: 38px; }
+  /* pills: tidy 2-up grid, long email spans the row, labels never collide */
+  .meta-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px; margin-top: 30px; padding-top: 4px; }
+  .meta-role { grid-column: 1 / -1; font-size: 13px; padding: 9px 16px; text-align: center; margin-bottom: 2px; }
+  .meta-pill {
+    justify-content: center; text-align: center; min-width: 0;
+    font-size: 12.5px; padding: 11px 10px 8px; min-height: 44px;
+  }
+  .meta-pill > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .meta-pill.is-wide { grid-column: 1 / -1; order: 1; }
+  .meta-pill small { font-size: 10px; }
 
   .band-about { padding: 96px 10px 70px; }
   .board { border-radius: 24px; }
@@ -841,7 +852,8 @@ a.meta-pill:hover, button.meta-pill:hover { background: rgba(255, 255, 255, 0.16
   .about-cols { grid-template-columns: 1fr; }
   .skill-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .about-foot { justify-content: center; }
-  .spec-pills { justify-content: center; }
+  .spec-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .spec-pills li { text-align: center; padding: 7px 8px; }
 
   .band-work { padding: 80px 12px 90px; }
   .mat-work { padding: 50px 16px 26px; transform: rotate(0.3deg); }

@@ -22,7 +22,7 @@ fi
 
 ASSETS=(
   props/blue-ruler.svg props/blue-scissors.png props/drafting-compass.svg
-  props/keyboard-top.png props/lanyard-id-frame.svg props/mini-clipboard.svg
+  props/keyboard-top-clean.png props/lanyard-id-frame.svg props/mini-clipboard.svg
   props/pink-binder-clip.png props/yellow-cursor.png props/yellow-folder.png
   props/yellow-pencil.png props/yellow-triangle-ruler.png
   textures/crumpled-paper.jpg textures/wood-desk.jpg

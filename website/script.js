@@ -81,18 +81,18 @@ const PROJECTS = [
   },
   {
     id: 'petsim-rpg', tab: '05 · JAVA CLI', title: 'PetSim RPG',
-    subtitle: 'OOP Java virtual pet simulator + 2026 research paper',
-    category: 'systems', year: '2026',
+    subtitle: 'OOP Java virtual pet simulator + 1st-year research paper (2025)',
+    category: 'systems', year: '2025',
     thumb: 'petsim-paper.png',
     petsimLive: true,
     paperUrl: '../imgs/PetSim RPG-A Virtual Pet Simulation and Training System.pdf',
-    summary: "Object-oriented Java command-line pet simulator with care stats, training, EXP growth stages, and a 2026 companion research paper — playable right inside this site's terminal.",
+    summary: "Object-oriented Java command-line pet simulator with care stats, training, EXP growth stages, and a companion research paper I wrote in my 1st year of college (2025) — playable right inside this site's terminal.",
     highlights: [
       'Turn-based feeding, training, energy, and mood progression',
-      'Includes the 2026 research paper PDF and interactive mini web terminal'
+      'Includes the 2025 research paper PDF and interactive mini web terminal'
     ],
     arch: ['Java OOP Pet Class', 'Action Loop', 'EXP Level Engine', 'CLI Status'],
-    tags: ['Java', 'OOP', 'CLI', '2026 Paper'],
+    tags: ['Java', 'OOP', 'CLI', '2025 Paper'],
     repoUrl: 'https://github.com/mikkei-chester/1stYear-Projects_COMP/blob/main/FIRST_SEM_PROJECTS/PETSIMRPG/PetSimRPG_FINAL.java'
   },
   {
@@ -193,7 +193,7 @@ const ACHIEVEMENTS = [
     short: "President's Lister & SASS President", org: 'Davao del Norte State College',
     subtitle: 'BS Information Technology · 2nd Year (A.Y. 2026–2027)',
     story: 'Maintaining a 1.34 GWA (where 1.00 is the highest possible grade) while serving as President of the Student Association for Science and Sustainability (SASS) at DNSC.',
-    specs: ["Academic Standing: President's Lister — 1.34 GWA (1.00 = highest)", 'Leadership: President, Student Association for Science and Sustainability (SASS)', 'Shipped during BSIT: BloodLink, Sarry, CivicPatrol UI, Flow UI, PetSim Paper (2026)'],
+    specs: ["Academic Standing: President's Lister — 1.34 GWA (1.00 = highest)", 'Leadership: President, Student Association for Science and Sustainability (SASS)', 'Shipped during BSIT: BloodLink, Sarry, CivicPatrol UI, Flow UI, PetSim Paper (2025)'],
     pills: ['1.34 GWA', 'SASS President', 'BSIT · DNSC']
   },
   {
@@ -287,8 +287,8 @@ Growth Status : Child
 Pet Energy    : [|||||     ] 50%
 Current Mood  : Happy
 
-Research Paper: 2026 · Play the CLI below.</pre>
-      <figure class="pm-shot"><img src="${IMG}petsim-paper.png" alt="PetSim RPG research paper cover" /><figcaption>2026 research paper</figcaption></figure>`;
+Research Paper: 2025 (1st year) · Play the CLI below.</pre>
+      <figure class="pm-shot"><img src="${IMG}petsim-paper.png" alt="PetSim RPG research paper cover" /><figcaption>2025 research paper · 1st year</figcaption></figure>`;
   } else if (p.moneyCli) {
     media = `<pre class="pm-pre" aria-label="Money Tracker sample terminal output">$ money-tracker list --month 2026-12
 #1  +₱500  [allowance]
@@ -308,7 +308,7 @@ Stored in local SQLite ledger ✓</pre>`;
   if (p.petsimLive) actions.push(`<button type="button" class="pm-btn is-primary" data-open-cli="petsim">&gt;_ Play PetSim CLI</button>`);
   if (p.moneyCli) actions.push(`<button type="button" class="pm-btn is-primary" data-open-cli="money">&gt;_ Try Money Tracker CLI</button>`);
   if (p.liveUrl) actions.push(`<a class="pm-btn is-primary" href="${p.liveUrl}" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>`);
-  if (p.paperUrl) actions.push(`<a class="pm-btn" href="${encodeURI(p.paperUrl)}" target="_blank" rel="noopener">2026 Research Paper PDF ↗</a>`);
+  if (p.paperUrl) actions.push(`<a class="pm-btn" href="${encodeURI(p.paperUrl)}" target="_blank" rel="noopener">2025 Research Paper PDF ↗</a>`);
   if (p.repoUrl) actions.push(`<a class="pm-btn" href="${p.repoUrl}" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>`);
   else if (p.repoPrivate) actions.push(`<span class="pm-note">Private repo — live demo on request</span>`);
   actions.push(`<a class="pm-btn" href="mailto:mikeechester06@gmail.com?subject=${encodeURIComponent('About ' + p.title)}">Ask about it ✉</a>`);
@@ -460,7 +460,7 @@ function switchProg(next) {
   });
   cliOut.textContent = '';
   if (cliProg === 'petsim') {
-    cliLog('PetSim RPG (Java CLI Mini Edition · 2026 Research Paper)');
+    cliLog('PetSim RPG (Java CLI Mini Edition · 2025 Research Paper)');
     cliLog(`[${pet.name}] LV ${pet.level} · EXP ${pet.exp}/100 · ENERGY ${pet.energy}% · HUNGER ${pet.hunger}%`);
     cliLog('Type "help" for commands.');
   } else {
