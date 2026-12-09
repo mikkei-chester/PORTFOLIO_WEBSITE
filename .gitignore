@@ -1,2 +1,9 @@
 _archive/
 .impeccable/
+references/
+
+# agent / tooling files (keep out of GitHub)
+.claude/
+CLAUDE.md
+.agents/
+.playwright-cli/
